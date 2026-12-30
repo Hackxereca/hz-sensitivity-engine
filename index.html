@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090812" />
+  <title>HZ Sensitivity Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{color-scheme:dark}
+    *{box-sizing:border-box}
+    body{background:#090812;color:#f5f3ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
+    .bg-grid{background-image:linear-gradient(rgba(139,92,246,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.055) 1px,transparent 1px);background-size:34px 34px}
+    .panel{background:linear-gradient(145deg,rgba(24,20,42,.94),rgba(13,13,25,.96));border:1px solid rgba(139,92,246,.22);box-shadow:0 18px 60px rgba(0,0,0,.28)}
+    .glow{box-shadow:0 0 28px rgba(139,92,246,.23),0 0 48px rgba(34,211,238,.08)}
+    .game-btn{border:1px solid rgba(148,163,184,.2);background:rgba(15,13,27,.8);transition:.2s}
+    .game-btn.active{border-color:#a78bfa;background:linear-gradient(120deg,rgba(124,58,237,.28),rgba(34,211,238,.10));box-shadow:0 0 20px rgba(139,92,246,.16)}
+    input[type=range]{appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);outline:none}
+    input[type=range]::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;background:#fff;border:4px solid #8b5cf6;box-shadow:0 0 15px rgba(34,211,238,.55);cursor:pointer}
+    input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:4px solid #8b5cf6;box-shadow:0 0 15px rgba(34,211,238,.55);cursor:pointer}
+    .field{background:#0b0a14;border:1px solid rgba(148,163,184,.22);transition:.2s}
+    .field:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.1)}
+    .primary{background:linear-gradient(100deg,#7c3aed,#6d28d9 55%,#0891b2);box-shadow:0 8px 30px rgba(124,58,237,.25);transition:.2s}
+    .primary:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    .primary:disabled{opacity:.55;cursor:wait;transform:none}
+    .muted{color:#a7a2bb}
+    .hidden-section{display:none}
+    .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{animation:rise .45s ease both}
+  </style>
+</head>
+<body class="min-h-screen bg-grid">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-violet-700/10 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
+  </div>
+  <main class="relative mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-12">
+    <header class="mb-8 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3">
+        <div class="grid h-11 w-11 place-items-center rounded-xl border border-violet-400/40 bg-violet-500/15 text-cyan-300"><i data-lucide="crosshair" class="h-6 w-6"></i></div>
+        <div><div class="text-sm font-black tracking-[.2em] text-white">HZ <span class="text-violet-400">ENGINE</span></div><div class="text-[10px] tracking-[.28em] text-slate-500">SENSITIVITY LAB</div></div>
+      </a>
+      <div class="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-3 py-1.5 text-xs text-emerald-300"><span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span> SISTEMA ONLINE</div>
+    </header>
+
+    <section class="mb-7 text-center">
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-500/10 px-3 py-1 text-[10px] font-bold tracking-[.22em] text-violet-200"><i data-lucide="zap" class="h-3.5 w-3.5 text-cyan-300"></i> PERSONALIZAÇÃO DE PERFORMANCE</div>
+      <h1 class="text-3xl font-black tracking-tight sm:text-5xl">SENSITIVITY <span class="bg-gradient-to-r from-violet-400 to-cyan-300 bg-clip-text text-transparent">ENGINE</span></h1>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-6 muted">Configure seus parâmetros e solicite um perfil personalizado ao serviço conectado.</p>
+    </section>
+
+    <section class="panel glow rounded-3xl p-5 sm:p-8">
+      <div class="mb-6 flex items-center justify-between"><div><p class="text-xs font-bold tracking-[.18em] text-cyan-300">01 / JOGO</p><h2 class="mt-1 text-lg font-bold">Selecione sua versão</h2></div><i data-lucide="gamepad-2" class="h-6 w-6 text-violet-300"></i></div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <button class="game-btn active rounded-2xl p-4 text-left" data-game="freefire" aria-pressed="true"><div class="flex items-center justify-between"><span class="font-bold">Free Fire</span><i data-lucide="check-circle-2" class="game-check h-5 w-5 text-cyan-300"></i></div><p class="mt-1 text-xs text-slate-500">com.dts.freefireth</p></button>
+        <button class="game-btn rounded-2xl p-4 text-left" data-game="freefiremax" aria-pressed="false"><div class="flex items-center justify-between"><span class="font-bold">Free Fire MAX</span><i data-lucide="circle" class="game-check h-5 w-5 text-slate-600"></i></div><p class="mt-1 text-xs text-slate-500">com.dts.freefiremax</p></button>
+      </div>
+
+      <div class="mb-6 mt-9 flex items-center justify-between"><div><p class="text-xs font-bold tracking-[.18em] text-cyan-300">02 / PARÂMETROS</p><h2 class="mt-1 text-lg font-bold">Ajuste sua configuração</h2></div><i data-lucide="sliders-horizontal" class="h-6 w-6 text-violet-300"></i></div>
+      <div class="space-y-7">
+        <div><div class="mb-3 flex items-center justify-between"><label for="hz" class="text-sm font-semibold">Taxa de Atualização</label><output id="hzOut" class="rounded-lg bg-violet-500/15 px-3 py-1 text-sm font-bold text-violet-200">120 Hz</output></div><input id="hz" type="range" min="60" max="120" step="1" value="120"><div class="mt-2 flex justify-between text-[11px] text-slate-500"><span>60 Hz</span><span>120 Hz</span></div></div>
+        <div><div class="mb-3 flex items-center justify-between"><label for="touch" class="text-sm font-semibold">Velocidade de Toque <span class="muted font-normal">(Touch Speed)</span></label><output id="touchOut" class="rounded-lg bg-cyan-500/10 px-3 py-1 text-sm font-bold text-cyan-200">1.0x</output></div><input id="touch" type="range" min="0.1" max="2" step="0.1" value="1"><div class="mt-2 flex justify-between text-[11px] text-slate-500"><span>0.1x</span><span>2.0x</span></div></div>
+        <div><div class="mb-3 flex items-center justify-between"><label for="response" class="text-sm font-semibold">Velocidade de Resposta <span class="muted font-normal">(Response Time)</span></label><output id="responseOut" class="rounded-lg bg-violet-500/15 px-3 py-1 text-sm font-bold text-violet-200">10 ms</output></div><input id="response" type="range" min="1" max="50" step="1" value="10"><div class="mt-2 flex justify-between text-[11px] text-slate-500"><span>1 ms</span><span>50 ms</span></div></div>
+      </div>
+
+      <div class="mb-6 mt-9"><p class="mb-4 text-xs font-bold tracking-[.18em] text-cyan-300">03 / DISPOSITIVO</p><label for="device" class="mb-2 block text-sm font-semibold">Nome do dispositivo</label><div class="relative"><i data-lucide="smartphone" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-violet-300"></i><input id="device" class="field w-full rounded-xl py-3.5 pl-12 pr-4 text-sm text-white placeholder:text-slate-600" placeholder="Ex: iPhone 13 Pro Max" maxlength="80" autocomplete="off"></div></div>
+
+      <div class="rounded-xl border border-cyan-400/15 bg-cyan-400/[.04] p-3 text-xs leading-5 text-slate-400"><i data-lucide="info" class="mr-1 inline h-4 w-4 text-cyan-300"></i> Os parâmetros são enviados à API configurada. A compatibilidade e os efeitos reais dependem do conteúdo do perfil e das permissões do iOS.</div>
+      <button id="generate" class="primary mt-6 flex w-full items-center justify-center gap-3 rounded-xl px-5 py-4 text-sm font-black tracking-[.1em] text-white"><i data-lucide="file-down" class="h-5 w-5"></i><span>GERAR CERTIFICADO DE OTIMIZAÇÃO</span></button>
+      <p id="status" role="status" aria-live="polite" class="mt-4 hidden text-center text-sm"></p>
+    </section>
+
+    <section id="instructions" class="panel hidden-section mt-6 rounded-2xl p-5 sm:p-6">
+      <div class="mb-4 flex items-center gap-3"><div class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><i data-lucide="check-check"></i></div><div><p class="text-xs font-bold tracking-widest text-emerald-300">DOWNLOAD CONCLUÍDO</p><h2 class="font-bold">Instruções de instalação</h2></div></div>
+      <ol class="space-y-3 text-sm text-slate-300"><li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-violet-500/20 text-xs font-bold text-violet-200">1</span><span>Baixe o perfil de configuração gerado.</span></li><li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-violet-500/20 text-xs font-bold text-violet-200">2</span><span>Abra <b class="text-white">Ajustes → Perfil Baixado</b> e confira o conteúdo antes de tocar em Instalar. O nome e o caminho podem variar conforme a versão do iOS.</span></li><li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-violet-500/20 text-xs font-bold text-violet-200">3</span><span>Abra o jogo novamente. Reinicie-o apenas se necessário.</span></li></ol>
+      <p class="mt-4 rounded-lg border border-amber-400/15 bg-amber-400/[.04] p-3 text-xs leading-5 text-amber-200/80">Instale somente perfis de uma origem confiável. Um perfil de configuração não é um certificado de otimização e pode alterar ajustes do dispositivo; revise todas as cargas úteis antes de instalar.</p>
+    </section>
+
+    <footer class="py-8 text-center text-[11px] text-slate-600">HZ SENSITIVITY ENGINE <span class="px-1">·</span> CONFIGURAÇÃO SOB DEMANDA <span class="px-1">·</span> NÃO OFICIAL</footer>
+  </main>
+<script>
+  // Configure a URL da sua API aqui antes de publicar.
+  const API_URL = "https://SUA-API-AQUI.com/generate";
+
+  const $ = (id) => document.getElementById(id);
+  let selectedGame = "freefire";
+  const games = {
+    freefire: { name: "Free Fire", package: "com.dts.freefireth" },
+    freefiremax: { name: "Free Fire MAX", package: "com.dts.freefiremax" }
+  };
+
+  document.querySelectorAll("[data-game]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedGame = button.dataset.game;
+      document.querySelectorAll("[data-game]").forEach(item => {
+        const active = item.dataset.game === selectedGame;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+        const icon = item.querySelector(".game-check");
+        icon.setAttribute("data-lucide", active ? "check-circle-2" : "circle");
+        icon.className = `game-check h-5 w-5 ${active ? "text-cyan-300" : "text-slate-600"}`;
+      });
+      lucide.createIcons();
+    });
+  });
+
+  const update = () => {
+    $("hzOut").textContent = `${$("hz").value} Hz`;
+    $("touchOut").textContent = `${Number($("touch").value).toFixed(1)}x`;
+    $("responseOut").textContent = `${$("response").value} ms`;
+  };
+  ["hz","touch","response"].forEach(id => $(id).addEventListener("input", update));
+
+  function setStatus(message, kind="info") {
+    const el = $("status");
+    el.textContent = message;
+    el.className = `mt-4 text-center text-sm ${kind === "error" ? "text-rose-300" : kind === "success" ? "text-emerald-300" : "text-cyan-200"}`;
+  }
+
+  async function downloadProfile(response) {
+    const contentType = (response.headers.get("content-type") || "").toLowerCase();
+    let blob;
+    if (contentType.includes("application/json")) {
+      const data = await response.json();
+      if (data.download_url) {
+        const fileResponse = await fetch(data.download_url);
+        if (!fileResponse.ok) throw new Error("Não foi possível baixar o arquivo informado pela API.");
+        blob = await fileResponse.blob();
+      } else if (data.profile_base64) {
+        const raw = atob(data.profile_base64);
+        const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
+        blob = new Blob([bytes], {type:"application/x-apple-aspen-config"});
+      } else {
+        throw new Error("Resposta JSON inválida: use download_url ou profile_base64.");
+      }
+    } else {
+      blob = await response.blob();
+    }
+    if (!blob.size) throw new Error("A API retornou um arquivo vazio.");
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "HZ-Sensitivity-Profile.mobileconfig";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  $("generate").addEventListener("click", async () => {
+    const device = $("device").value.trim();
+    if (!device) { setStatus("Digite o nome do dispositivo para continuar.", "error"); $("device").focus(); return; }
+    if (API_URL.includes("SUA-API-AQUI")) {
+      setStatus("Configure a constante API_URL no arquivo index.html com o endereço da sua API.", "error");
+      return;
+    }
+    const button = $("generate");
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner"></span><span>GERANDO PERFIL...</span>';
+    $("instructions").classList.add("hidden-section");
+    setStatus("Enviando parâmetros para a API...");
+    const payload = {
+      game: selectedGame,
+      package_id: games[selectedGame].package,
+      device_name: device,
+      refresh_rate_hz: Number($("hz").value),
+      touch_speed_multiplier: Number($("touch").value),
+      response_time_ms: Number($("response").value)
+    };
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {"Content-Type":"application/json", "Accept":"application/x-apple-aspen-config, application/octet-stream, application/json"},
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error(`A API respondeu com erro HTTP ${response.status}.`);
+      await downloadProfile(response);
+      $("instructions").classList.remove("hidden-section");
+      $("instructions").classList.add("reveal");
+      setStatus("Perfil recebido. O download foi iniciado.", "success");
+      $("instructions").scrollIntoView({behavior:"smooth", block:"start"});
+    } catch (error) {
+      setStatus(error.message || "Falha ao conectar com a API. Verifique a URL, CORS e a resposta do servidor.", "error");
+    } finally {
+      button.disabled = false;
+      button.innerHTML = '<i data-lucide="file-down" class="h-5 w-5"></i><span>GERAR CERTIFICADO DE OTIMIZAÇÃO</span>';
+      lucide.createIcons();
+    }
+  });
+  update();
+  lucide.createIcons();
+</script>
+</body>
+</html>
